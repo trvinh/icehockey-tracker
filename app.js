@@ -156,7 +156,7 @@ function seasonOf(iso) {
 }
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), Math.max(2400, msg.length * 60));
 }
 function findOrCreateTeam(name) {
   const k = teamKey(name);
@@ -220,8 +220,9 @@ async function fetchDrivingRoute(fromAddress, toAddress, apiKey) {
 async function updateStadiumDistance(stadium, { quiet = false } = {}) {
   const { homeAddress, mapsKey } = db.settings;
   const viaServer = sync.enabled && sync.routes;
-  if (!homeAddress || (!mapsKey && !viaServer) || !stadium.address) {
-    if (!quiet) toast(viaServer ? 'Set your home address in Settings first' : 'Set home address and Maps key in Settings first');
+  const missing = [!homeAddress && 'your home address (Settings)', !mapsKey && !viaServer && 'a Google Maps key (Settings, or GOOGLE_MAPS_KEY on the home server)', !stadium.address && "this rink's address"].filter(Boolean);
+  if (missing.length) {
+    if (!quiet) toast(`To look up the distance, add ${missing.join(' and ')} – or type the km and Save.`);
     return false;
   }
   try {

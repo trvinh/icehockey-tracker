@@ -111,8 +111,8 @@ textarea { min-height: 70px; }
 
 #toast {
   position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 99px; font-size: 14px;
-  opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw;
+  background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 18px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw; text-align: center;
 }
 #toast.show { opacity: 1; }
 .card .kpi b { font-size: 19px; white-space: nowrap; }
